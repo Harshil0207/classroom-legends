@@ -1,0 +1,130 @@
+.cl {
+  --green: #16483d;
+  --paper: #fff7e5;
+  --ink: #202a32;
+  --yellow: #ffc543;
+  --pen: "Comic Sans MS", "Chalkboard SE", cursive;
+  color: var(--paper);
+  font:
+    700 16px "Trebuchet MS",
+    Arial,
+    sans-serif;
+}
+.cl button {
+  font: inherit;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 16px;
+  min-height: 46px;
+  min-width: 44px;
+  color: var(--paper);
+  background: var(--green);
+  box-shadow:
+    0 4px #102e29,
+    0 6px 9px #42210c4d;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+.cl button.primary {
+  background: var(--yellow);
+  color: #302718;
+  box-shadow:
+    0 4px #af6419,
+    0 6px 9px #42210c4d;
+}
+.cl button:hover,
+.cl button:focus-visible {
+  filter: brightness(1.16);
+  translate: 0 -2px;
+}
+.cl button:focus-visible {
+  outline: 3px solid #56cafb;
+  outline-offset: 3px;
+}
+.cl button:active {
+  translate: 0 3px;
+}
+.cl button.tag {
+  position: relative;
+  transform: rotate(var(--tilt, -2deg));
+  color: #1c3652;
+  background:
+    repeating-linear-gradient(0deg, #88aec33b 0 1px, transparent 1px 18px),
+    #fff5d9;
+  font: 700 clamp(14px, 2.6vh, 28px)/1.12 var(--pen);
+  border-radius: 2px;
+  box-shadow:
+    0 1px #d7b890,
+    1px 4px 6px #31150683;
+}
+.cl .tag::before {
+  content: "";
+  position: absolute;
+  top: -0.36em;
+  left: 38%;
+  width: 24%;
+  height: 0.64em;
+  transform: rotate(4deg);
+  background: repeating-linear-gradient(
+    120deg,
+    #ffdf95c4 0 3px,
+    #ebc375b3 3px 5px
+  );
+}
+.cl .sheet {
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(transparent 0 28px, #28599b19 29px), var(--paper);
+  border-top: 7px solid #e9a631;
+  border-radius: 7px;
+  padding: 24px;
+  box-shadow:
+    0 10px #e5cd99,
+    0 21px 56px #0b221793;
+}
+.cl .score {
+  display: inline-block;
+  background: #123c34f5;
+  border-radius: 12px;
+  box-shadow: 0 4px #0b2e25;
+  padding: 8px 12px;
+}
+.cl .stamp {
+  display: inline-block;
+  transform: rotate(-4deg);
+  background: #ffcc49;
+  color: #242d37;
+  padding: 4px 11px;
+  border-radius: 5px;
+  font: 900 clamp(16px, 3vh, 29px)/1.2 var(--pen);
+  animation: cl-stamp 820ms both;
+  pointer-events: none;
+}
+@keyframes cl-stamp {
+  0% {
+    opacity: 0.4;
+    scale: 0.75;
+  }
+  17% {
+    scale: 1.12;
+  }
+  73% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -12px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl button,
+  .cl .stamp {
+    transition: none;
+    animation: none;
+    translate: none;
+  }
+}

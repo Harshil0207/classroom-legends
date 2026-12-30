@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><meta name="theme-color" content="#214c3b"/><meta name="description" content="Play seven Indian school classics on one 3D classroom desk. Challenge a friend or try the Classroom Tournament."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23214c3b'/%3E%3Cpath d='M5 19L43 6 29 41 22 26 39 10 16 24Z' fill='%23ffda68'/%3E%3C/svg%3E"/><title>Classroom Legends</title
+  ><link rel="stylesheet" href="./style.css" />
+  <body>
+    <div id="ui"><div id="boot">CLASSROOM LEGENDS<small>Opening Class VII-B…</small></div></div>
+    <script>
+    function startupProblem(){
+      const boot=document.getElementById("boot")
+      if(!boot)return
+      boot.textContent="The classroom could not open. Check your connection and WebGL 2 support."
+      const retry=document.createElement("button")
+      retry.textContent="Reload classroom"
+      retry.onclick=()=>location.reload()
+      boot.append(retry)
+    }
+    window.addEventListener("error",startupProblem)
+    setTimeout(startupProblem,15000)
+    </script>
+    <script type="module" onerror="startupProblem()" src="./src/main.ts"></script>
+  </body>
+</html>
